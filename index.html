@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BXH Anh Trai Say Hi - Top 5 Highlight</title>
+    <style>
+        :root {
+            --bg-color: #0f172a;
+            --card-bg: #1e293b;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --gold: #fbbf24;
+            --silver: #e2e8f0;
+            --bronze: #d97706;
+            --top5: #10b981; /* Màu xanh ngọc cho top 4-5 */
+            --default-border: #334155;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-primary);
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 800px;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 10px;
+            text-transform: uppercase;
+            background: linear-gradient(to right, #f59e0b, #ef4444, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            font-size: 28px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: var(--text-secondary);
+            margin-bottom: 30px;
+            font-size: 14px;
+        }
+
+        .rank-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .rank-item {
+            background-color: var(--card-bg);
+            margin-bottom: 12px;
+            border-radius: 16px;
+            padding: 12px 20px;
+            display: flex;
+            align-items: center;
+            border: 1px solid var(--default-border);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        /* Styling cho Top 1 */
+        .rank-item.rank-1 {
+            border: 2px solid var(--gold);
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.1) 0%, rgba(30, 41, 59, 1) 50%);
+            box-shadow: 0 0 15px rgba(251, 191, 36, 0.3);
+            transform: scale(1.02);
+        }
+        .rank-item.rank-1 .rank-num { color: var(--gold); font-size: 32px; text-shadow: 0 0 10px var(--gold); }
+
+        /* Styling cho Top 2 */
+        .rank-item.rank-2 { border: 2px solid var(--silver); }
+        .rank-item.rank-2 .rank-num { color: var(--silver); font-size: 28px; }
+
+        /* Styling cho Top 3 */
+        .rank-item.rank-3 { border: 2px solid var(--bronze); }
+        .rank-item.rank-3 .rank-num { color: var(--bronze); font-size: 28px; }
+
+        /* Styling cho Top 4 & 5 */
+        .rank-item.rank-4, .rank-item.rank-5 {
+            border: 1px solid var(--top5);
+            box-shadow: 0 0 5px rgba(16, 185, 129, 0.2);
+        }
+        .rank-item.rank-4 .rank-num, .rank-item.rank-5 .rank-num {
+            color: var(--top5);
+            font-size: 24px;
+        }
+
+        .rank-num {
+            font-weight: 900;
+            width: 40px;
+            text-align: center;
+            margin-right: 15px;
+            font-style: italic;
+        }
+
+        .avatar {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin-right: 15px;
+            border: 2px solid #333;
+            background: #000;
+        }
+        
+        .rank-item.rank-1 .avatar { border-color: var(--gold); }
+        .rank-item.rank-2 .avatar { border-color: var(--silver); }
+        .rank-item.rank-3 .avatar { border-color: var(--bronze); }
+
+        .info {
+            flex-grow: 1;
+        }
+
+        .name {
+            font-weight: bold;
+            font-size: 16px;
+            margin: 0;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .vote-count {
+            color: var(--text-secondary);
+            font-size: 13px;
+            margin-top: 4px;
+        }
+        
+        .vote-highlight {
+            color: #fff;
+            font-weight: bold;
+        }
+
+        .progress-container {
+            height: 6px;
+            background-color: #334155;
+            border-radius: 10px;
+            margin-top: 8px;
+            overflow: hidden;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .progress-bar {
+            height: 100%;
+            border-radius: 10px;
+            background-color: #3b82f6;
+        }
+
+        .rank-1 .progress-bar { background-color: var(--gold); }
+        .rank-2 .progress-bar { background-color: var(--silver); }
+        .rank-3 .progress-bar { background-color: var(--bronze); }
+        .rank-4 .progress-bar, .rank-5 .progress-bar { background-color: var(--top5); }
+
+        /* Badge TOP 5 */
+        .badge {
+            font-size: 10px;
+            padding: 2px 6px;
+            border-radius: 4px;
+            margin-left: 8px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+        .badge-top { background-color: rgba(251, 191, 36, 0.2); color: var(--gold); border: 1px solid var(--gold); }
+        .badge-hot { background-color: rgba(16, 185, 129, 0.2); color: var(--top5); border: 1px solid var(--top5); }
+
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Bảng Xếp Hạng Vote</h1>
+    <div class="subtitle">Cập nhật realtime từ dữ liệu VieON</div>
+    <ul class="rank-list" id="rankingBoard">
+        </ul>
+</div>
+
+<script>
+    // Dữ liệu trích xuất từ file HTML bạn gửi
+    const rawData = [
+        { name: "B RAY", votes: "95.235", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh1_kk1HuytbaW.png" },
+        { name: "BIGDADDY", votes: "32.087", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh2_JUpBBlQGOl.png" },
+        { name: "BUITRUONGLINH", votes: "111.181", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh3_Me9s1x3FX1.png" },
+        { name: "CONGB", votes: "129.670", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh4_u4wpXaETFx.png" },
+        { name: "GILL", votes: "36.827", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh5_di0U35gJln.png" },
+        { name: "HẢI NAM", votes: "31.396", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh6_PJf8N6B9tO.png" },
+        { name: "HUSTLANG ROBBER", votes: "33.903", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh7_73UetNEVKP.png" },
+        { name: "JEY B", votes: "31.561", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh8_CMD6rtCK5r.png" },
+        { name: "KARIK", votes: "37.973", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh9_Wl5pjcNpcq.png" },
+        { name: "MASON NGUYỄN", votes: "128.487", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh10_uvzYeXziLl.png" },
+        { name: "NEGAV", votes: "266.309", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh11_ijnNW3UFZY.png" },
+        { name: "NGÔ KIẾN HUY", votes: "47.116", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh12_w8N8V5KEYS.png" },
+        { name: "OGENUS", votes: "43.395", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh13_jkoAkc4OKe.png" },
+        { name: "RYN LEE", votes: "53.237", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh14_4R91dJRG20.png" },
+        { name: "SƠN.K", votes: "101.163", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh15_50HNjA1hTe.png" },
+        { name: "THÁI NGÂN", votes: "31.782", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh16_ODWCZSjLG3.png" },
+        { name: "VŨ CÁT TƯỜNG", votes: "155.931", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh17_2WO4U0OPmw.png" },
+        { name: "VƯƠNG BÌNH", votes: "39.263", img: "https://static2.vieon.vn/vieon-images/2025/08/atsh/atsh18_ppFTBDnVoE.png" }
+    ];
+
+    // Xử lý dữ liệu: Chuyển string vote thành số để sắp xếp
+    const processedData = rawData.map(item => {
+        return {
+            ...item,
+            voteNum: parseFloat(item.votes.replace(/\./g, '')) // Xóa dấu chấm để thành số (266.309 -> 266309)
+        };
+    });
+
+    // Sắp xếp giảm dần
+    processedData.sort((a, b) => b.voteNum - a.voteNum);
+
+    // Render ra màn hình
+    const listElement = document.getElementById('rankingBoard');
+    const maxVotes = processedData[0].voteNum; // Lấy số vote cao nhất để tính % thanh bar
+
+    processedData.forEach((item, index) => {
+        const rank = index + 1;
+        let rankClass = "";
+        let badgeHtml = "";
+
+        // Logic highlight
+        if (rank === 1) {
+            rankClass = "rank-1";
+            badgeHtml = `<span class="badge badge-top">King</span>`;
+        } else if (rank === 2) {
+            rankClass = "rank-2";
+        } else if (rank === 3) {
+            rankClass = "rank-3";
+        } else if (rank <= 5) {
+            rankClass = "rank-" + rank; // rank-4, rank-5
+            badgeHtml = `<span class="badge badge-hot">Top ${rank}</span>`;
+        }
+
+        // Tính % độ dài thanh bar
+        const percentage = (item.voteNum / maxVotes) * 100;
+
+        const html = `
+            <li class="rank-item ${rankClass}">
+                <div class="rank-num">#${rank}</div>
+                <img src="${item.img}" alt="${item.name}" class="avatar">
+                <div class="info">
+                    <h3 class="name">
+                        ${item.name}
+                        ${badgeHtml}
+                    </h3>
+                    <div class="vote-count">Votes: <span class="vote-highlight">${item.votes}</span></div>
+                    <div class="progress-container">
+                        <div class="progress-bar" style="width: ${percentage}%"></div>
+                    </div>
+                </div>
+            </li>
+        `;
+        listElement.innerHTML += html;
+    });
+</script>
+
+</body>
+</html>
